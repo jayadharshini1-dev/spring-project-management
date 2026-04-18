@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jv promana | Project Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fas fa-layer-group"></i>
+                <span>jv promana</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link active" data-view="dashboard"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="#" class="nav-link" data-view="projects"><i class="fas fa-project-diagram"></i> Projects</a>
+                <a href="#" class="nav-link" data-view="tasks"><i class="fas fa-tasks"></i> Tasks</a>
+                <a href="#" class="nav-link" data-view="timeline"><i class="fas fa-calendar-alt"></i> Timeline</a>
+                <a href="#" class="nav-link" data-view="team"><i class="fas fa-users"></i> Team</a>
+                <a href="#" class="nav-link" data-view="settings"><i class="fas fa-cog"></i> Settings</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=John" alt="User">
+                    <div>
+                        <p class="user-name">John Doe</p>
+                        <p class="user-role">Project Manager</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div class="mobile-toggle" id="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <div class="header-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="task-search" placeholder="Search tasks...">
+                </div>
+                <div class="header-actions">
+                    <button class="notification-btn"><i class="fas fa-bell"></i><span class="badge"></span></button>
+                    <button class="primary-btn"><i class="fas fa-plus"></i> New Project</button>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div id="dashboard-view" class="view-section">
+                <div class="page-title">
+                    <h1>Project Dashboard</h1>
+                    <p>Overview of your current projects and team performance.</p>
+                </div>
+
+                <!-- Status Cards -->
+                <section class="status-cards">
+                    <div class="card">
+                        <div class="card-icon blue"><i class="fas fa-briefcase"></i></div>
+                        <div class="card-info">
+                            <h3>12</h3>
+                            <p>Active Projects</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon green"><i class="fas fa-check-double"></i></div>
+                        <div class="card-info">
+                            <h3>48</h3>
+                            <p>Tasks Completed</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon yellow"><i class="fas fa-clock"></i></div>
+                        <div class="card-info">
+                            <h3>156</h3>
+                            <p>Hours Tracked</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon purple"><i class="fas fa-user-friends"></i></div>
+                        <div class="card-info">
+                            <h3>24</h3>
+                            <p>Team Members</p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="dashboard-grid">
+                    <!-- Recent Tasks -->
+                    <section class="tasks-section card">
+                        <div class="section-header">
+                            <h2>Recent Tasks</h2>
+                            <a href="#" class="nav-link" data-view="tasks">View All</a>
+                        </div>
+                        <div class="task-list">
+                            <div class="task-item">
+                                <div class="task-status high"></div>
+                                <div class="task-details">
+                                    <h4>Design System Update</h4>
+                                    <p>Project: Website Redesign</p>
+                                </div>
+                                <div class="task-meta">
+                                    <span class="tag">In Progress</span>
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Anna" alt="Anna">
+                                </div>
+                            </div>
+                            <div class="task-item">
+                                <div class="task-status medium"></div>
+                                <div class="task-details">
+                                    <h4>API Integration</h4>
+                                    <p>Project: Mobile App</p>
+                                </div>
+                                <div class="task-meta">
+                                    <span class="tag">Pending</span>
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Bob" alt="Bob">
+                                </div>
+                            </div>
+                            <div class="task-item">
+                                <div class="task-status low"></div>
+                                <div class="task-details">
+                                    <h4>User Testing</h4>
+                                    <p>Project: Dashboard v2</p>
+                                </div>
+                                <div class="task-meta">
+                                    <span class="tag">Completed</span>
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Chris" alt="Chris">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Team Performance / Project Status -->
+                    <section class="team-section card">
+                        <div class="section-header">
+                            <h2>Team Activity</h2>
+                        </div>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Dana" alt="Dana">
+                                <div class="activity-details">
+                                    <p><strong>Dana</strong> updated <strong>Homepage UI</strong></p>
+                                    <span>2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Erik" alt="Erik">
+                                <div class="activity-details">
+                                    <p><strong>Erik</strong> assigned a new task to <strong>Bob</strong></p>
+                                    <span>5 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Fiona" alt="Fiona">
+                                <div class="activity-details">
+                                    <p><strong>Fiona</strong> completed <strong>Database Schema</strong></p>
+                                    <span>Yesterday</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Projects View -->
+            <div id="projects-view" class="view-section" style="display: none;">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h1>Projects</h1>
+                        <p>Manage and track all your ongoing projects.</p>
+                    </div>
+                    <div class="view-actions">
+                        <button class="secondary-btn"><i class="fas fa-filter"></i> Filter</button>
+                        <button class="primary-btn btn-new-project"><i class="fas fa-plus"></i> New Project</button>
+                    </div>
+                </div>
+                <div class="projects-grid">
+                    <div class="card project-card">
+                        <div class="project-header">
+                            <span class="status-tag active">Active</span>
+                            <button class="icon-btn"><i class="fas fa-ellipsis-v"></i></button>
+                        </div>
+                        <h3>Website Redesign</h3>
+                        <p>Overhaul of the corporate website with modern UI/UX principles.</p>
+                        <div class="project-stats">
+                            <div class="progress-container">
+                                <div class="progress-bar"><div class="progress" style="width: 75%;"></div></div>
+                                <span>75%</span>
+                            </div>
+                            <div class="team-avatars">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Anna" alt="Anna">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Bob" alt="Bob">
+                                <span class="more-avatar">+2</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card project-card">
+                        <div class="project-header">
+                            <span class="status-tag active">Active</span>
+                            <button class="icon-btn"><i class="fas fa-ellipsis-v"></i></button>
+                        </div>
+                        <h3>Mobile App</h3>
+                        <p>Development of native iOS and Android applications for e-commerce.</p>
+                        <div class="project-stats">
+                            <div class="progress-container">
+                                <div class="progress-bar"><div class="progress" style="width: 40%;"></div></div>
+                                <span>40%</span>
+                            </div>
+                            <div class="team-avatars">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Chris" alt="Chris">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Dana" alt="Dana">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card project-card">
+                        <div class="project-header">
+                            <span class="status-tag delayed">Delayed</span>
+                            <button class="icon-btn"><i class="fas fa-ellipsis-v"></i></button>
+                        </div>
+                        <h3>Cloud Migration</h3>
+                        <p>Migrating legacy on-premise servers to AWS infrastructure.</p>
+                        <div class="project-stats">
+                            <div class="progress-container">
+                                <div class="progress-bar"><div class="progress red" style="width: 15%;"></div></div>
+                                <span>15%</span>
+                            </div>
+                            <div class="team-avatars">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Erik" alt="Erik">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tasks View -->
+            <div id="tasks-view" class="view-section" style="display: none;">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h1>Tasks</h1>
+                        <p>Full list of tasks across all projects.</p>
+                    </div>
+                    <div class="view-actions">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Filter tasks...">
+                        </div>
+                    </div>
+                </div>
+                <div class="card task-board">
+                    <div class="task-table-header">
+                        <span>Task Name</span>
+                        <span>Project</span>
+                        <span>Assignee</span>
+                        <span>Priority</span>
+                        <span>Status</span>
+                    </div>
+                    <div class="task-table-body">
+                        <div class="task-row">
+                            <span class="task-name">Security Audit</span>
+                            <span class="project-name">Backend Infra</span>
+                            <span class="assignee"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Dave"> Dave L.</span>
+                            <span class="priority high">High</span>
+                            <span class="status-tag todo">To Do</span>
+                        </div>
+                        <div class="task-row">
+                            <span class="task-name">UI Components</span>
+                            <span class="project-name">Website Redesign</span>
+                            <span class="assignee"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Anna"> Anna S.</span>
+                            <span class="priority medium">Medium</span>
+                            <span class="status-tag progress">In Progress</span>
+                        </div>
+                        <div class="task-row">
+                            <span class="task-name">API Documentation</span>
+                            <span class="project-name">Mobile App</span>
+                            <span class="assignee"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Bob"> Bob M.</span>
+                            <span class="priority low">Low</span>
+                            <span class="status-tag completed">Done</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline View -->
+            <div id="timeline-view" class="view-section" style="display: none;">
+                <div class="page-title">
+                    <h1>Timeline</h1>
+                    <p>Visual roadmap of project milestones and deliverables.</p>
+                </div>
+                <div class="card gantt-chart-container">
+                    <div class="gantt-header">
+                        <div class="gantt-sidebar-title">Project</div>
+                        <div class="gantt-months">
+                            <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+                        </div>
+                    </div>
+                    <div class="gantt-body">
+                        <div class="gantt-row">
+                            <div class="gantt-label">Website Redesign</div>
+                            <div class="gantt-timeline">
+                                <div class="gantt-bar" style="left: 0; width: 60%; background: var(--primary-color);"></div>
+                            </div>
+                        </div>
+                        <div class="gantt-row">
+                            <div class="gantt-label">Mobile App</div>
+                            <div class="gantt-timeline">
+                                <div class="gantt-bar" style="left: 30%; width: 40%; background: var(--green);"></div>
+                            </div>
+                        </div>
+                        <div class="gantt-row">
+                            <div class="gantt-label">Migration</div>
+                            <div class="gantt-timeline">
+                                <div class="gantt-bar" style="left: 50%; width: 20%; background: var(--yellow);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team View -->
+            <div id="team-view" class="view-section" style="display: none;">
+                <div class="page-header">
+                    <div class="page-title">
+                        <h1>Team Members</h1>
+                        <p>Manage roles and permissions for your team.</p>
+                    </div>
+                    <button class="primary-btn"><i class="fas fa-user-plus"></i> Invite Member</button>
+                </div>
+                <div class="team-grid">
+                    <div class="card member-card">
+                        <div class="member-header">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=John" alt="John">
+                            <button class="icon-btn"><i class="fas fa-ellipsis-v"></i></button>
+                        </div>
+                        <h3>John Doe</h3>
+                        <p class="role">Project Manager</p>
+                        <div class="member-stats">
+                            <span><b>12</b> Projects</span>
+                            <span><b>48</b> Tasks</span>
+                        </div>
+                        <button class="secondary-btn small">View Profile</button>
+                    </div>
+                    <div class="card member-card">
+                        <div class="member-header">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Anna" alt="Anna">
+                            <button class="icon-btn"><i class="fas fa-ellipsis-v"></i></button>
+                        </div>
+                        <h3>Anna Smith</h3>
+                        <p class="role">Lead UI Designer</p>
+                        <div class="member-stats">
+                            <span><b>4</b> Projects</span>
+                            <span><b>22</b> Tasks</span>
+                        </div>
+                        <button class="secondary-btn small">View Profile</button>
+                    </div>
+                    <div class="card member-card">
+                        <div class="member-header">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Bob" alt="Bob">
+                            <button class="icon-btn"><i class="fas fa-ellipsis-v"></i></button>
+                        </div>
+                        <h3>Bob Miller</h3>
+                        <p class="role">Senior Developer</p>
+                        <div class="member-stats">
+                            <span><b>6</b> Projects</span>
+                            <span><b>31</b> Tasks</span>
+                        </div>
+                        <button class="secondary-btn small">View Profile</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div id="settings-view" class="view-section" style="display: none;">
+                <div class="page-title">
+                    <h1>Settings</h1>
+                    <p>Global configuration and personal preferences.</p>
+                </div>
+                <div class="settings-container">
+                    <div class="card settings-card">
+                        <h3>General Settings</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Email Notifications</h4>
+                                <p>Receive daily updates about your projects.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Desktop Alerts</h4>
+                                <p>Show desktop notifications for new messages.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="card settings-card">
+                        <h3>Appearance</h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Dark Mode</h4>
+                                <p>Switch between light and dark themes.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="dark-mode-toggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- New Project Modal -->
+    <div class="modal" id="project-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Project</h2>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            <form id="project-form">
+                <div class="form-group">
+                    <label>Project Name</label>
+                    <input type="text" placeholder="Enter project name" required>
+                </div>
+                <div class="form-group">
+                    <label>Priority</label>
+                    <select>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+                <button type="submit" class="primary-btn full-width">Create Project</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
